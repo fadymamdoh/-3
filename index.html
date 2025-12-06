@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار التدريس المصغر - 50 سؤالاً</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .quiz-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            position: relative;
+        }
+        .logo {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 1.5em;
+            font-weight: 900;
+            color: #1a5e55;
+            letter-spacing: 1px;
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            font-size: 1.8em;
+        }
+        .start-screen {
+            text-align: center;
+        }
+        .start-screen h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        #student-name {
+            padding: 10px;
+            width: 70%;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+            font-family: 'Tajawal', sans-serif;
+            text-align: right;
+        }
+        #start-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+        #start-btn:hover {
+            background-color: #0056b3;
+        }
+        #quiz-screen {
+            display: none;
+        }
+        /* تصميم العداد الجديد */
+        #progress-counter {
+            display: block;
+            text-align: left;
+            font-weight: 700;
+            color: #dc3545;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        /* نهاية تصميم العداد */
+        .question-box {
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .question-text {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .options label {
+            display: block;
+            background-color: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+            border: 1px solid #eee;
+        }
+        .options label:hover {
+            background-color: #f0f0f0;
+        }
+        input[type="radio"] {
+            margin-left: 10px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+        #submit-btn {
+            background-color: #1a5e55;
+            color: white;
+        }
+        #submit-btn:hover {
+            background-color: #144741;
+        }
+        #next-btn {
+            background-color: #007bff;
+            color: white;
+            display: none;
+        }
+        #next-btn:hover {
+            background-color: #0056b3;
+        }
+        #feedback-section {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+            border-left: 5px solid;
+        }
+        .correct {
+            background-color: #e6ffed;
+            border-color: #28a745;
+        }
+        .incorrect {
+            background-color: #ffebe6;
+            border-color: #dc3545;
+        }
+        .feedback-title {
+            font-weight: 700;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        .feedback-rationale {
+            font-size: 1em;
+            line-height: 1.6;
+        }
+        .correct-answer-text {
+            color: #28a745;
+            font-weight: 700;
+        }
+        .incorrect-answer-text {
+             color: #dc3545;
+            font-weight: 700;
+        }
+        #results-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            display: none;
+        }
+        #results-section h2 {
+            color: #1a5e55;
+            font-size: 2em;
+        }
+        #results-section p {
+            font-size: 1.5em;
+            color: #333;
+        }
+        #data-to-send {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border: 1px dashed #ccc;
+            border-radius: 6px;
+            text-align: right;
+            font-size: 1.1em;
+            white-space: pre-wrap;
+        }
+        #copy-btn {
+            background-color: #1a5e55;
+            color: white;
+            margin-top: 10px;
+        }
+        #copy-btn:hover {
+            background-color: #144741;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="logo">ELMANAHRY</div>
+
+    <h1>اختبار تحدي التدريس المصغر (100 نقطة)</h1>
+
+    <div id="start-screen" class="start-screen">
+        <h2>أهلاً بك في اختبار التدريس المصغر</h2>
+        <p>يرجى إدخال اسمك لبدء الاختبار:</p>
+        <input type="text" id="student-name" placeholder="أدخل اسم الطالب هنا" required>
+        <button id="start-btn" onclick="startQuiz()">ابدأ الاختبار</button>
+    </div>
+
+    <div id="quiz-screen">
+        <span id="progress-counter"></span>
+
+        <div id="question-display">
+            </div>
+
+        <div class="buttons">
+            <button id="submit-btn" onclick="submitAnswer()">تأكيد الإجابة</button>
+            <button id="next-btn" onclick="nextQuestion()">السؤال التالي &larr;</button>
+        </div>
+
+        <div id="feedback-section">
+            <p class="feedback-title" id="feedback-title"></p>
+            <p id="correct-answer-info"></p>
+            <p class="feedback-rationale"><strong style="color: #1a5e55;">التفسير:</strong> <span id="rationale-text"></span></p>
+        </div>
+    </div>
+
+    <div id="results-section">
+        <h2>النتائج النهائية للاختبار</h2>
+        <p id="final-score"></p>
+
+        <p style="font-size: 1.2em; color: #dc3545; font-weight: 700;">✅ خطوات إرسال بياناتك:</p>
+        <p style="font-size: 0.9em;">1. اضغط على زر **"نسخ البيانات"**.<br>2. الصق النص المنسوخ وأرسله إلى الجهة المحددة (مثلاً: عبر البريد الإلكتروني أو رسالة واتساب).</p>
+        <div id="data-to-send">
+            </div>
+        <button id="copy-btn" onclick="copyResults()">نسخ البيانات</button>
+        <p id="copy-status" style="color: #28a745; margin-top: 10px; display: none;">✅ تم نسخ البيانات بنجاح!</p>
+    </div>
+
+</div>
+
+<script>
+// ----------------------------------------------------------------------
+// بيانات الأسئلة (50 سؤالاً) - كاملة وجاهزة
+// ----------------------------------------------------------------------
+
+const quizData = [
+    {
+      questionNumber: 1,
+      question: "ما العملية التي تُعد ناتجاً لعملية داخلية يقوم بها المتعلم لاكتساب المعرفة وتوظيفها، وتشير إلى التغير الذي يحدث في سلوكه؟",
+      answerOptions: [
+        { text: "التدريس", isCorrect: false },
+        { text: "التعليم", isCorrect: false },
+        { text: "التعلم", isCorrect: true },
+        { text: "التقويم", isCorrect: false }
+      ],
+      rationale: "التعلم هو ناتج عملية داخلية وذاتية يقوم بها المتعلم بنفسه، ويشير إلى التغير الإيجابي في السلوك واكتساب الخبرة."
+    },
+    {
+      questionNumber: 2,
+      question: "إذا قام الطالب بتحليل قصة قصيرة لاستخراج الدروس المستفادة منها، فإن هذا النشاط يمثل تطبيقاً لأي من خصائص التعلم الفعّال؟",
+      answerOptions: [
+        { text: "تشجيع العمل الجماعي والتعاوني", isCorrect: false },
+        { text: "الارتباط بواقع المتعلم وحياته", isCorrect: false },
+        { text: "التفاعل والمشاركة الإيجابية", isCorrect: false },
+        { text: "تنمية مهارات التفكير العليا", isCorrect: true }
+      ],
+      rationale: "تحليل القصة واستخلاص الدروس المستفادة يتجاوز الحفظ والتذكر إلى مستويات الفهم والتحليل، وهو هدف رئيسي للتعلم الفعّال."
+    },
+    {
+      questionNumber: 3,
+      question: "يصف الجدول المقارن في الكتاب 'التدريس' بأنه عملية تربوية تفاعلية ومقصودة. ما الوصف المقابل الذي يطلقه الجدول على 'التعليم' من حيث الطبيعة؟",
+      answerOptions: [
+        { text: "عملية ذاتية وفردية في الأساس", isCorrect: false },
+        { text: "عملية توجيهية من طرف المعلم", isCorrect: true },
+        { text: "عملية هادفة لإحداث تغيير في السلوك", isCorrect: false },
+        { text: "عملية تتمحور حول الطالب بالدرجة الأولى", isCorrect: false }
+      ],
+      rationale: "التعليم عملية نقل للمعارف، ووصفها الأقرب للطبيعة هو كونها توجيهية من طرف المعلم بالدرجة الأولى."
+    },
+    {
+      questionNumber: 4,
+      question: "إذا قام المعلم بإعداد خطة عرض واضحة تتضمن تسلسل النقاط الرئيسة، فإنه يهدف من خلال ذلك إلى معالجة أي من الأخطاء الشائعة في عرض المحتوى؟",
+      answerOptions: [
+        { text: "نبرة الصوت الأحادية والمملة", isCorrect: false },
+        { text: "ضعف جذب الانتباه", isCorrect: false },
+        { text: "عرض المعلومات بشكل عشوائي وبدون تسلسل", isCorrect: true },
+        { text: "عدم مراعاة الفروق الفردية", isCorrect: false }
+      ],
+      rationale: "إعداد خطة عرض واضحة تضمن التسلسل المنطقي للنقاط تعالج مشكلة العرض العشوائي للمعلومات."
+    },
+    {
+      questionNumber: 5,
+      question: "المكون الأساسي في الموقف التعليمي الذي يجب أن يكون 'منظماً ومتدرجاً من البسيط إلى المعقد' هو:",
+      answerOptions: [
+        { text: "المتعلم (Learner)", isCorrect: false },
+        { text: "المعلم (Teacher)", isCorrect: false },
+        { text: "الأهداف التعليمية (Objectives)", isCorrect: false },
+        { text: "المادة التعليمية (Content)", isCorrect: true }
+      ],
+      rationale: "المحتوى أو المادة التعليمية هو المعلومات والمهارات والقيم التي يجب أن تكون منظمة ومتدرجة ومتناسبة مع مستوى الطلاب."
+    },
+    {
+      questionNumber: 6,
+      question: "أي من خصائص الموقف التعليمي الجيد يركز على ربط ما يتعلمه الطالب بمواقف حياتية ذات معنى؟",
+      answerOptions: [
+        { text: "التفاعلية", isCorrect: false },
+        { text: "المرونة", isCorrect: false },
+        { text: "الواقعية", isCorrect: true },
+        { text: "التدرج", isCorrect: false }
+      ],
+      rationale: "الواقعية تعني أن يرتبط الموقف التعليمي بمشكلات وخبرات من واقع حياة المتعلم ليكون ذا معنى."
+    },
+    {
+      questionNumber: 7,
+      question: "الهدف الإجرائي 'أن يكتب الطالب تقريراً عن خطوات بناء منزل' يقع ضمن مستوى 'التركيب' (الإبداع) في تصنيف بلوم، لأنه يركز على:",
+      answerOptions: [
+        { text: "الحكم على قيمة الأفكار وتبريرها", isCorrect: false },
+        { text: "استرجاع وحفظ المعلومات كما هي", isCorrect: false },
+        { text: "تفكيك المعرفة إلى مكوناتها لفهم العلاقات", isCorrect: false },
+        { text: "دمج عناصر مختلفة لإنتاج شيء جديد", isCorrect: true }
+      ],
+      rationale: "كتابة تقرير يتطلب دمج معلومات وخبرات بطريقة جديدة، وهو ما يتوافق مع مستوى 'التركيب' أو 'الإبداع'."
+    },
+    {
+      questionNumber: 8,
+      question: "أي من الأهداف التعليمية الإجرائية التالية صيغ بطريقة غير سليمة وفقاً لشروط الصياغة الجيدة؟",
+      answerOptions: [
+        { text: "أن يفسر الطالب خطوات دورة الماء", isCorrect: false },
+        { text: "أن يحل الطالب 4 من أصل 5 مسائل بشكل صحيح", isCorrect: false },
+        { text: "أن يدرك الطالب أهمية المحافظة على البيئة", isCorrect: true },
+        { text: "أن يعدد الطالب مكونات جهاز التنفس", isCorrect: false }
+      ],
+      rationale: "فعل 'يدرك' هو فعل غامض ولا يمكن قياسه أو ملاحظته، ولذلك تُعد الصياغة غير سليمة."
+    },
+    {
+      questionNumber: 9,
+      question: "في تصنيف مهارات التدريس وفقاً لمراحل الدرس، يتم تصنيف مهارة 'معالجة المواقف الطارئة بهدوء' ضمن:",
+      answerOptions: [
+        { text: "المهارات التخطيطية (قبل الدرس)", isCorrect: false },
+        { text: "المهارات الأدائية (أثناء الدرس)", isCorrect: true },
+        { text: "المهارات الختامية (بعد الدرس)", isCorrect: false },
+        { text: "مهارات التقويم", isCorrect: false }
+      ],
+      rationale: "معالجة المواقف الطارئة هي جزء من مهارة إدارة الصف، التي تُعد مهارة أدائية تُنفذ أثناء سير الدرس."
+    },
+    {
+      questionNumber: 10,
+      question: "أي من الخصائص التالية تُعد عاملاً مشتركاً يميز كلاً من استراتيجية التدريس وطريقة التدريس عن بعضهما البعض؟",
+      answerOptions: [
+        { text: "المرونة وقابلية التكييف مع خصائص الطالب", isCorrect: false },
+        { text: "التركيز على التخطيط الكلي لعملية التعلم", isCorrect: false },
+        { text: "كونهما أسلوباً محدداً يستخدمه المعلم لتوصيل المحتوى", isCorrect: false },
+        { text: "كونهما أسلوباً يستخدمه المعلم لعرض وتوصيل المحتوى", isCorrect: true }
+      ],
+      rationale: "كلاهما يُستخدم لعرض وتوصيل المحتوى، ولكن الاستراتيجية أعم وأشمل."
+    },
+    {
+      questionNumber: 11,
+      question: "عند استخدام تصنيف بلوم للمجال المعرفي (1956)، ما المستوى الذي يقابله مستوى 'الإبداع' في تصنيف بلوم المحدث (2001)؟",
+      answerOptions: [
+        { text: "التحليل", isCorrect: false },
+        { text: "التقويم", isCorrect: false },
+        { text: "المعرفة", isCorrect: false },
+        { text: "التركيب", isCorrect: true }
+      ],
+      rationale: "مستوى التركيب (1956) تم تعديل اسمه ليصبح 'الإبداع' في تصنيف بلوم المحدث (2001)."
+    },
+    {
+      questionNumber: 12,
+      question: "أثناء التدريس، قام المعلم بطرح سؤال تطلَّب من الطلاب استخدام قانون فيثاغورس لإيجاد طول الضلع الثالث في مثلث، هذا السؤال يهدف إلى قياس مستوى:",
+      answerOptions: [
+        { text: "التذكر", isCorrect: false },
+        { text: "الفهم", isCorrect: false },
+        { text: "التطبيق", isCorrect: true },
+        { text: "التحليل", isCorrect: false }
+      ],
+      rationale: "استخدام القانون لحل مسألة جديدة هو تطبيق للمعلومة في موقف جديد."
+    },
+    {
+      questionNumber: 13,
+      question: "إذا قرر الطالب المعلم استخدام سؤال مبدئي ومثير لربط المفهوم الجديد بالخبرات السابقة للطلاب، فهو بذلك يعالج أي من الأخطاء الشائعة في مرحلة التهيئة؟",
+      answerOptions: [
+        { text: "عدم وضوح هدف الدرس", isCorrect: false },
+        { text: "عدم الربط بالخبرات السابقة", isCorrect: true },
+        { text: "التحول المباشر إلى العرض", isCorrect: false },
+        { text: "الإلقاء الممل أو الرتيب", isCorrect: false }
+      ],
+      rationale: "الأسئلة التمهيدية التي تربط الجديد بالقديم هي طريقة المعالجة المباشرة لخطأ عدم الربط بالخبرات السابقة."
+    },
+    {
+      questionNumber: 14,
+      question: "في المهارات الختامية (بعد الدرس)، ما المهارة التي تركز على 'تصحيح الأخطاء بلطف' و'تقديم ملاحظات مباشرة' لتحسين الأداء؟",
+      answerOptions: [
+        { text: "مهارة التلخيص", isCorrect: false },
+        { text: "مهارة التقييم والتقويم", isCorrect: false },
+        { text: "مهارة التعزيز (التشجيع)", isCorrect: false },
+        { text: "مهارة التغذية الراجعة", isCorrect: true }
+      ],
+      rationale: "التغذية الراجعة هي إعطاء معلومات للطالب عن أدائه لمساعدته على تحسين تعلمه، وهي تشمل تصحيح الأخطاء بلطف."
+    },
+    {
+      questionNumber: 15,
+      question: "عند طرح الأسئلة الصفية، ما الاعتبار الذي يُعد الأهم لتحقيق الهدف من تنمية التفكير الناقد والإبداعي لدى الطلاب؟",
+      answerOptions: [
+        { text: "تجنب الاستعجال وإتاحة وقت كافٍ للتفكير", isCorrect: false },
+        { text: "استخدام أسئلة المتابعة لزيادة التوضيح", isCorrect: false },
+        { text: "الانتقال التدريجي إلى الأسئلة العليا (التحليل - التركيب - التقويم)", isCorrect: true },
+        { text: "توزيع الأسئلة على جميع الطلاب بالتساوي", isCorrect: false }
+      ],
+      rationale: "التركيز على المستويات العليا هو الهدف الرئيسي لتنمية التفكير الناقد والإبداعي."
+    },
+    {
+      questionNumber: 16,
+      question: "يُعد 'الموقف التعليمي' منظومة متكاملة. أي من العناصر التالية يلعب الدور الرئيسي في كونه 'قدوة تربوية وسلوكية للمتعلمين'؟",
+      answerOptions: [
+        { text: "المحتوى الدراسي", isCorrect: false },
+        { text: "المعلم (Teacher)", isCorrect: true },
+        { text: "المتعلم (Learner)", isCorrect: false },
+        { text: "البيئة التعليمية", isCorrect: false }
+      ],
+      rationale: "المعلم هو المحور في التخطيط والتنفيذ والتقويم، وهو العنصر الذي يُشار إليه كقدوة تربوية وسلوكية."
+    },
+    {
+      questionNumber: 17,
+      question: "أي من الأفعال السلوكية التالية لا ينتمي إلى مستوى 'التحليل' في تصنيف بلوم المحدث (2001)؟",
+      answerOptions: [
+        { text: "يحلل", isCorrect: false },
+        { text: "يميز", isCorrect: false },
+        { text: "يستنتج", isCorrect: false },
+        { text: "يحل", isCorrect: true }
+      ],
+      rationale: "فعل 'يحل' يرتبط بمستوى 'التطبيق'، حيث يتطلب استخدام المعرفة في موقف جديد، وليس تفكيك المعرفة إلى مكوناتها (التحليل)."
+    },
+    {
+      questionNumber: 18,
+      question: "المهارة التدريسية التي تتسم بأنها 'قابلة للملاحظة والقياس' و'تتسم بالترابط' مع المهارات الأخرى تندرج تحت أي مفهوم؟",
+      answerOptions: [
+        { text: "الأساليب التدريسية", isCorrect: false },
+        { text: "طريقة التدريس", isCorrect: false },
+        { text: "استراتيجية التدريس", isCorrect: false },
+        { text: "المهارة التدريسية", isCorrect: true }
+      ],
+      rationale: "المهارة التدريسية هي سلوك جزئي محدد وقدرة مكتسبة يمكن ملاحظتها وقياسها وتطويرها بالتدريب."
+    },
+    {
+      questionNumber: 19,
+      question: "يُعد 'تقويم الأداء الفعلي في الموقف التعليمي' مؤشراً على تحقق خاصية هامة في المهارات التدريسية، وهي:",
+      answerOptions: [
+        { text: "المرونة (قابلة للتعديل)", isCorrect: false },
+        { text: "الترابط (تعمل معاً)", isCorrect: false },
+        { text: "القدرة على الملاحظة والقياس", isCorrect: true },
+        { text: "التعلم والتدريب", isCorrect: false }
+      ],
+      rationale: "إمكانية تقييم الأداء الفعلي هي جوهر خاصية قابليتها للملاحظة والقياس."
+    },
+    {
+      questionNumber: 20,
+      question: "ما الفرق الجوهري بين 'التقويم' و 'القياس' كما ورد في ملخص المفاهيم؟",
+      answerOptions: [
+        { text: "التقويم يركز على التشخيص، بينما القياس يركز على النتائج النهائية.", isCorrect: false },
+        { text: "القياس يشمل الجانب المعرفي فقط، بينما التقويم يشمل الجوانب الثلاثة.", isCorrect: false },
+        { text: "التقويم هو عملية منظمة للحكم على مدى تحقق الأهداف، بينما القياس هو مجرد أداة.", isCorrect: true },
+        { text: "التقويم يُجرى قبل العملية التعليمية، بينما القياس يُجرى بعدها.", isCorrect: false }
+      ],
+      rationale: "التقويم هو العملية المنظمة للحكم على مدى تحقق الأهداف، بينما القياس هو مجرد خطوة أو أداة لتحديد الكم."
+    },
+    {
+      questionNumber: 21,
+      question: "إذا قرر الطالب المعلم استخدام 'المحاكاة' كطريقة تدريس، فإن الهدف الرئيسي من استخدامها ضمن الموقف التعليمي هو:",
+      answerOptions: [
+        { text: "توصيل الأفكار خلال وقت قصير", isCorrect: false },
+        { text: "تنمية مهارات العمل الجماعي", isCorrect: false },
+        { text: "توليد الأفكار العديدة والمختلفة", isCorrect: false },
+        { text: "التجريب وبناء المهارات العملية", isCorrect: true }
+      ],
+      rationale: "المحاكاة هي وسيلة للتجريب وبناء المهارات، حيث تحاكي الواقع في بيئة آمنة."
+    },
+    {
+      questionNumber: 22,
+      question: "في مهارة صياغة وطرح الأسئلة، ما هي المعيار الذي يجب مراعاته لتجنب أن يكون السؤال مجرد استرجاع للمعلومات؟",
+      answerOptions: [
+        { text: "أن يكون السؤال قصيراً ومباشراً", isCorrect: false },
+        { text: "أن يتناسب مع المستوى العمري والمعرفي للطلاب", isCorrect: false },
+        { text: "أن يثير تفكير الطالب وليس مجرد استرجاع معلومات", isCorrect: true },
+        { text: "أن يكون دقيقاً وواضحاً وبعيداً عن الغموض", isCorrect: false }
+      ],
+      rationale: "هذا المعيار يحدد الجودة المعرفية للسؤال، أي الانتقال من أسئلة التذكر إلى أسئلة المستويات العليا."
+    },
+    {
+      questionNumber: 23,
+      question: "مهارة التهيئة الذهنية (التمهيد) تُصنّف ضمن المهارات التدريسية وفقاً لمراحل الدرس على أنها:",
+      answerOptions: [
+        { text: "مهارة تخطيطية", isCorrect: false },
+        { text: "مهارة أدائية", isCorrect: true },
+        { text: "مهارة ختامية", isCorrect: false },
+        { text: "مهارة تقويمية", isCorrect: false }
+      ],
+      rationale: "التهيئة هي أول المهارات الأدائية التي يقوم بها المعلم فعلياً أثناء الدرس."
+    },
+    {
+      questionNumber: 24,
+      question: "أي من العبارات التالية يوضح العلاقة بين المهارة التدريسية وخاصية 'الترابط'؟",
+      answerOptions: [
+        { text: "يمكن تعديل المهارة لتناسب الطلاب ذوي الاستيعاب البطيء.", isCorrect: false },
+        { text: "المهارة قابلة للتحليل إلى سلوكيات جزئية يمكن قياسها.", isCorrect: false },
+        { text: "مهارة إدارة الصف تعمل بالتكامل مع مهارة طرح الأسئلة والشرح.", isCorrect: true },
+        { text: "يمكن أن يكتسبها الطالب المعلم بالتدريب والممارسة.", isCorrect: false }
+      ],
+      rationale: "الترابط يعني أن المهارات لا تعمل بمعزل عن بعضها البعض بل في منظومة متكاملة."
+    },
+    {
+      questionNumber: 25,
+      question: "تعتبر 'الوسائط التعليمية' أوسع من 'الوسائل التعليمية' لأنها تشير إلى:",
+      answerOptions: [
+        { text: "جميع المصادر التي يعتمد عليها المعلم والمتعلم (كتب، إنترنت، مكتبة).", isCorrect: false },
+        { text: "أدوات مساعدة في إيصال المعلومات بوضوح وتشويق (سبورة ذكية، بطاقات).", isCorrect: false },
+        { text: "الخبرات التعليمية التي يمر بها المتعلم وتساعده على التعلم.", isCorrect: false },
+        { text: "القنوات والتقنيات التي تنقل بها الرسالة التعليمية (سمعية، بصرية، رقمية).", isCorrect: true }
+      ],
+      rationale: "الوسائط التعليمية تركز على القناة أو التقنية التي تنقل بها الرسالة التعليمية، وهي أوسع من مجرد الأداة (الوسيلة)."
+    },
+    {
+      questionNumber: 26,
+      question: "إذا قام المعلم بتقييم أداء الطلاب عن طريق 'ملف إنجاز' (Teaching portfolio)، فإن هذا الأسلوب يُعد مثالاً على أي من أدوات التقويم؟",
+      answerOptions: [
+        { text: "الاختبار القصير", isCorrect: false },
+        { text: "الملاحظة للأداء العملي", isCorrect: false },
+        { text: "النشاط التطبيقي", isCorrect: false },
+        { text: "كل ما سبق يمثل أدوات تقويم", isCorrect: true }
+      ],
+      rationale: "جميع الأمثلة المذكورة هي أدوات تقويم، ويُعد ملف الإنجاز وسيلة شاملة لجمع أدوات التقويم المختلفة وتوثيقها."
+    },
+    {
+      questionNumber: 27,
+      question: "ما الفرق الذي يميز 'التعلم النشط' عن 'المحاضرة' في دور المتعلم؟",
+      answerOptions: [
+        { text: "في المحاضرة يكون المتعلم متأملاً لأدائه، وفي النشط يكون مستمعاً.", isCorrect: false },
+        { text: "في المحاضرة يكون دور المتعلم مستقبلاً سلبياً، وفي النشط يكون مشاركاً فعالاً وبناءً للمعرفة.", isCorrect: true },
+        { text: "كلاهما يركز على المتعلم كعامل سلبي ومستقبل للمعلومات.", isCorrect: false },
+        { text: "في المحاضرة يكون المتعلم مشاركاً بفاعلية، وفي النشط يكون متلقياً.", isCorrect: false }
+      ],
+      rationale: "التعلم النشط يركز على المتعلم كعامل إيجابي وفاعل، بينما المحاضرة تمنحه دور المستقبل السلبي."
+    },
+    {
+      questionNumber: 28,
+      question: "أي من العبارات التالية يشير إلى الهدف الرئيسي من تضمين 'استراتيجية المناقشة' في التدريس المصغر؟",
+      answerOptions: [
+        { text: "توصيل المعلومات الأساسية في وقت قصير.", isCorrect: false },
+        { text: "إتاحة الفرصة للطلاب لتنمية مهارات التعاون والعمل الجماعي.", isCorrect: false },
+        { text: "تنمية مهارات التواصل، والإقناع، واحترام الآراء.", isCorrect: true },
+        { text: "توليد أكبر عدد ممكن من الأفكار دون تقييم أو نقد مبدئي.", isCorrect: false }
+      ],
+      rationale: "تنمية مهارات التواصل، والإقناع، واحترام الآراء هو من أبرز مميزات استراتيجية المناقشة والحوار."
+    },
+    {
+      questionNumber: 29,
+      question: "يُعد 'الفهم العميق للمفاهيم' و'تحسين الاحتفاظ بالمعلومات' من أبرز أهداف استراتيجية التعلم النشط، ما الإجراء الذي يحقق ذلك في التطبيق العملي؟",
+      answerOptions: [
+        { text: "تحويل دور المعلم إلى 'ملقن' ومصدر وحيد للمعلومة.", isCorrect: false },
+        { text: "إشراك المتعلم بفاعلية في التجارب والأنشطة والأسئلة بدلاً من التلقي السلبي.", isCorrect: true },
+        { text: "زيادة زمن الحصة إلى أقصى حد ممكن لزيادة المحتوى المعروض.", isCorrect: false },
+        { text: "التركيز على أسئلة التذكر والاسترجاع لضمان تثبيت المعلومات.", isCorrect: false }
+      ],
+      rationale: "المشاركة الفعالة للطالب في الأنشطة هي أساس التعلم النشط وتؤدي إلى فهم أعمق واحتفاظ أفضل بالمعلومات."
+    },
+    {
+      questionNumber: 30,
+      question: "الخاصية التي تجعل التدريس المصغر يمثل حلقة وصل بين الدراسة النظرية والممارسة العملية هي:",
+      answerOptions: [
+        { text: "التركيز على مهارة واحدة أو عدد قليل من المهارات.", isCorrect: false },
+        { text: "إتاحة فرصة التكرار في الأداء.", isCorrect: false },
+        { text: "العملية والتطبيق (يتيح للطالب ممارسة فعلية للتدريس).", isCorrect: true },
+        { text: "البيئة الآمنة البعيدة عن ضغوط الصفوف الكبيرة.", isCorrect: false }
+      ],
+      rationale: "كون التدريس المصغر يتيح ممارسة فعلية للتدريس بعد الدراسة النظرية هو ما يجعله يربط بين الجانبين (النظرية والتطبيق)."
+    },
+    {
+      questionNumber: 31,
+      question: "في استراتيجية حل المشكلات، ما هي الخطوة التي تتطلب من الطلاب 'تبرير حلولهم المتعددة بالمنطق والأدلة'؟",
+      answerOptions: [
+        { text: "توضيح المهمة للطالب", isCorrect: false },
+        { text: "جمع البيانات وتحليلها", isCorrect: false },
+        { text: "اقتراح الحلول الممكنة", isCorrect: true },
+        { text: "عرض الحلول ومناقشتها", isCorrect: false }
+      ],
+      rationale: "اقتراح الحلول يتضمن توليد مجموعة من الحلول المتعددة مع تبريرها المنطقي لدعمها."
+    },
+    {
+      questionNumber: 32,
+      question: "أي من الأهداف الإجرائية التالية ينتمي إلى المجال الوجداني (Affective Domain)؟",
+      answerOptions: [
+        { text: "أن يوضح الطالب أهمية النباتات في عملية التنفس", isCorrect: false },
+        { text: "أن يرسم الطالب خريطة لقارة إفريقيا بدقة", isCorrect: false },
+        { text: "أن يشارك الطالب بحماس في الأنشطة الجماعية", isCorrect: true },
+        { text: "أن يبرر الطالب قراره بالعمل ضمن فريق", isCorrect: false }
+      ],
+      rationale: "المشاركة بحماس تعكس القيم والاتجاهات والمشاعر، وهو ما يمثل المجال الوجداني."
+    },
+    {
+      questionNumber: 33,
+      question: "ما الفرق الذي يميز 'التعزيز اللفظي' عن 'التعزيز غير اللفظي'؟",
+      answerOptions: [
+        { text: "اللفظي يكون بعد الإجابة الصحيحة فقط، وغير اللفظي بعد كل إجابة.", isCorrect: false },
+        { text: "اللفظي يتضمن عبارات (مثل أحسنت)، وغير اللفظي يتضمن إيماءات أو حركات (مثل تصفيق).", isCorrect: true },
+        { text: "اللفظي يخص الطالب المجيب فقط، وغير اللفظي يخص الفصل كله.", isCorrect: false },
+        { text: "اللفظي يتم في المهارات الختامية، وغير اللفظي في المهارات الأدائية.", isCorrect: false }
+      ],
+      rationale: "التعزيز اللفظي يعتمد على الكلمات، وغير اللفظي يعتمد على حركات الجسد أو الوجه."
+    },
+    {
+      questionNumber: 34,
+      question: "أثناء مهارة استخدام الوسائل التعليمية، ما هو الإجراء الذي يُعد جزءاً من 'مهارة الدمج في الدرس'؟",
+      answerOptions: [
+        { text: "التأكد من وضوح الصوت والصورة.", isCorrect: false },
+        { text: "طرح أسئلة مرتبطة بالوسيلة أثناء العرض.", isCorrect: false },
+        { text: "ربط الوسيلة بمحتوى الدرس والأنشطة.", isCorrect: true },
+        { text: "سؤال الطلاب: 'هل ساعدتكم هذه الوسيلة في الفهم؟'", isCorrect: false }
+      ],
+      rationale: "مهارة الدمج تركز على توظيف الوسيلة في الوقت المناسب وربطها بمحتوى الدرس والأنشطة."
+    },
+    {
+      questionNumber: 35,
+      question: "إذا قام المعلم بـ 'تبسيط الشرح للطلاب الأضعف وإعطاء أنشطة إضافية للمتميزين'، فإن هذا يمثل تطبيقاً لـ:",
+      answerOptions: [
+        { text: "مهارة إدارة الصف", isCorrect: false },
+        { text: "مهارة التعزيز غير اللفظي", isCorrect: false },
+        { text: "مهارة صياغة الأسئلة", isCorrect: false },
+        { text: "مهارة مراعاة الفروق الفردية", isCorrect: true }
+      ],
+      rationale: "مراعاة الفروق الفردية تتطلب تكييف أسلوب التدريس ومستوى الأنشطة ليتناسب مع قدرات الطلاب المختلفة."
+    },
+    {
+      questionNumber: 36,
+      question: "أي من الخصائص التالية للوسائل والتقنيات التعليمية يركز على ضرورة أن تكون خالية من التعقيد لضمان سهولة فهمها وتشغيلها؟",
+      answerOptions: [
+        { text: "الملاءمة الزمنية", isCorrect: false },
+        { text: "الجاذبية والتشويق", isCorrect: false },
+        { text: "الملاءمة لمستوى الطلاب", isCorrect: false },
+        { text: "الوضوح وسهولة الاستخدام", isCorrect: true }
+      ],
+      rationale: "الوضوح وسهولة الاستخدام هما ما يضمن أن الوسيلة خالية من التعقيد ويسهل فهمها وتشغيلها."
+    },
+    {
+      questionNumber: 37,
+      question: "ما الفرق الجوهري بين 'التقويم البنائي' و 'التقويم النهائي'؟",
+      answerOptions: [
+        { text: "البنائي يقيس مستوى التحصيل النهائي، والنهائي يشخص التعلم قبل البدء.", isCorrect: false },
+        { text: "البنائي يُجرى في نهاية البرنامج، والنهائي يرافق العملية التعليمية.", isCorrect: false },
+        { text: "البنائي تقويم مستمر أثناء التنفيذ لتحسين العملية، والنهائي يُجرى بعد الانتهاء للحكم على النتائج.", isCorrect: true },
+        { text: "كلاهما يهدف إلى قياس مدى تحقق الأهداف في نهاية الدرس.", isCorrect: false }
+      ],
+      rationale: "التقويم البنائي (التكويني) مستمر ويستخدم لتحسين الأداء، بينما التقويم النهائي (الختامي) يُجرى في النهاية للحكم على النتائج."
+    },
+    {
+      questionNumber: 38,
+      question: "في مهارات التدريس الختامية، يُعد 'إعادة عرض النقاط الرئيسية في نهاية الدرس' تطبيقاً لـ:",
+      answerOptions: [
+        { text: "مهارة التقييم والتقويم", isCorrect: false },
+        { text: "مهارة التغذية الراجعة", isCorrect: false },
+        { text: "مهارة التلخيص", isCorrect: true },
+        { text: "مهارة التهيئة الذهنية", isCorrect: false }
+      ],
+      rationale: "إعادة عرض النقاط الرئيسية هي جوهر مهارة التلخيص في نهاية الدرس."
+    },
+    {
+      questionNumber: 39,
+      question: "أي من الأسئلة الصفية التالية يهدف إلى قياس مستوى 'التقويم/النقد'؟",
+      answerOptions: [
+        { text: "اذكر خطوات دورة الماء في الطبيعة.", isCorrect: false },
+        { text: "ما أوجه الشبه والاختلاف بين النباتات والحيوانات؟", isCorrect: false },
+        { text: "ما رأيك في استخدام الطاقة النووية؟ هل هي مفيدة أم ضارة؟ ولماذا؟", isCorrect: true },
+        { text: "اشرح لماذا تحتاج النباتات إلى ضوء الشمس.", isCorrect: false }
+      ],
+      rationale: "يتطلب السؤال إصدار حكم مبني على معايير وتبريره، وهذا هو مستوى التقويم."
+    },
+    {
+      questionNumber: 40,
+      question: "في المهارات التخطيطية (قبل الدرس)، ما الذي يسبق إعداد خطة الدرس بالضرورة؟",
+      answerOptions: [
+        { text: "تحديد الأنشطة والواجبات", isCorrect: false },
+        { text: "معرفة خصائص الطلاب", isCorrect: false },
+        { text: "تحديد الأهداف التعليمية", isCorrect: true },
+        { text: "اختيار الوسائل التعليمية المناسبة", isCorrect: false }
+      ],
+      rationale: "تحديد الأهداف هو الخطوة الأولى والأساس الذي تبنى عليه جميع عناصر خطة الدرس الأخرى."
+    },
+    {
+      questionNumber: 41,
+      question: "البيئة التعليمية الجيدة تتكون من جانب مادي وجانب نفسي واجتماعي. ما الذي يمثل الجانب النفسي والاجتماعي؟",
+      answerOptions: [
+        { text: "ترتيب الفصل الدراسي وتجهيزه بالإضاءة والمقاعد المرنة.", isCorrect: false },
+        { text: "العلاقات الإيجابية والمناخ الآمن بين المعلم والطالب والطالب بعضهم البعض.", isCorrect: true },
+        { text: "استخدام الوسائل والتقنيات التعليمية المساعدة.", isCorrect: false },
+        { text: "وجود أهداف تعليمية واضحة ومحددة.", isCorrect: false }
+      ],
+      rationale: "المناخ النفسي والاجتماعي يركز على جودة التفاعلات والعلاقات الإيجابية بين أطراف العملية التعليمية."
+    },
+    {
+      questionNumber: 42,
+      question: "ما الاعتبار الذي يجب مراعاته عند طرح الأسئلة الصفية للطلاب، ويهدف بشكل أساسي إلى زيادة ثقة الطالب بنفسه؟",
+      answerOptions: [
+        { text: "توجيه أسئلة متابعة (Probe Questions) لزيادة التوضيح.", isCorrect: false },
+        { text: "تشجيع كل إجابة، حتى لو كانت غير صحيحة.", isCorrect: true },
+        { text: "التركيز على المستويات العليا من الأسئلة.", isCorrect: false },
+        { text: "اختتام المناقشة بسؤال تلخيصي لتثبيت الفهم.", isCorrect: false }
+      ],
+      rationale: "تشجيع الطالب على المشاركة والاحتفاء بمحاولاته، حتى الخاطئة، يعزز ثقته في بيئة التعلم الآمنة."
+    },
+    {
+      questionNumber: 43,
+      question: "ما الفرق بين 'التعلم' و 'التدريس' من حيث التركيز، وفقاً للجدول المقارن في الفصل الأول؟",
+      answerOptions: [
+        { text: "التعلم يركز على توفير المعلومة، والتدريس يركز على تغيير السلوك.", isCorrect: false },
+        { text: "التدريس يركز على طرق واستراتيجيات تقديم المحتوى، والتعلم يركز على نتيجة العملية (تغيير السلوك).", isCorrect: true },
+        { text: "التدريس عملية ذاتية وفردية، والتعلم عملية تربوية تفاعلية.", isCorrect: false },
+        { text: "كلاهما يركز على تحقيق النمو الشامل للفرد.", isCorrect: false }
+      ],
+      rationale: "التدريس يركز على الكيفية (الطرق والاستراتيجيات)، والتعلم يركز على النتيجة (اكتساب الخبرة وتغيير السلوك)."
+    },
+    {
+      questionNumber: 44,
+      question: "يُصنف 'تصميم ملف إنجاز تدريسي' ضمن مهارات الفصل الخامس. هذا الملف يخدم أي هدف رئيسي؟",
+      answerOptions: [
+        { text: "تنمية مهارات التلخيص والتقييم الختامي فقط.", isCorrect: false },
+        { text: "أداة لجمع أعمال الطالب المعلم وتوثيقها لتطوير الأداء المهني الذاتي.", isCorrect: true },
+        { text: "تقويم الأقران (Peer evaluation) لأداء الزملاء فقط.", isCorrect: false },
+        { text: "تحديد الأهداف التعليمية الإجرائية قبل البدء في التدريس.", isCorrect: false }
+      ],
+      rationale: "ملف الإنجاز (Teaching Portfolio) هو أداة شاملة لتوثيق الأداء التدريسي وتطويره ذاتياً عبر جمع الأدلة."
+    },
+    {
+      questionNumber: 45,
+      question: "الخطأ الشائع 'عدم ربط الدرس بالتطبيق العملي' يحدث في أي مرحلة من مراحل التدريس المصغر؟",
+      answerOptions: [
+        { text: "مرحلة التهيئة (التمهيد)", isCorrect: false },
+        { text: "مرحلة عرض المحتوى", isCorrect: false },
+        { text: "مرحلة ختام الدرس", isCorrect: true },
+        { text: "مرحلة التفاعل الصفي", isCorrect: false }
+      ],
+      rationale: "عدم ربط الدرس بالتطبيق العملي (توظيفه في الحياة) هو خطأ شائع في مهارات الغلق والختام."
+    },
+    {
+      questionNumber: 46,
+      question: "عندما يقوم المعلم بتوزيع الأسئلة على جميع الطلاب بالتساوي، فإنه يحقق جانباً مهماً في:",
+      answerOptions: [
+        { text: "مهارة استخدام لغة الجسد", isCorrect: false },
+        { text: "مهارة التعزيز غير اللفظي", isCorrect: false },
+        { text: "مهارة إدارة الصف (منع الفوضى وضبط النظام)", isCorrect: true },
+        { text: "مهارة التلخيص", isCorrect: false }
+      ],
+      rationale: "التوزيع العادل للفرص (مثل الأسئلة) يقلل من الفوضى ويزيد من الانتباه والمسؤولية، مما يجعله جزءاً من مهارة إدارة الصف."
+    },
+    {
+      questionNumber: 47,
+      question: "العبارة السلوكية الدقيقة التي تصف ما يتوقع من المتعلم أن يحققه أو يؤديه بعد انتهاء الموقف التعليمي تُعرف بـ:",
+      answerOptions: [
+        { text: "طريقة التدريس", isCorrect: false },
+        { text: "المحتوى الدراسي", isCorrect: false },
+        { text: "الهدف الإجرائي", isCorrect: true },
+        { text: "التقويم البنائي", isCorrect: false }
+      ],
+      rationale: "الهدف الإجرائي هو عبارة سلوكية دقيقة تحدد النتيجة المتوقعة من المتعلم بعد نهاية الموقف التعليمي."
+    },
+    {
+      questionNumber: 48,
+      question: "أي من العبارات التالية يوضح خاصية 'التدرج' في الموقف التعليمي الجيد؟",
+      answerOptions: [
+        { text: "يجمع بين الجوانب المعرفية والمهارية والوجدانية.", isCorrect: false },
+        { text: "يكون قابلاً للتعديل وفقاً لخصائص الطالب ومستوى فهمهم.", isCorrect: false },
+        { text: "ينتقل بالطالب تدريجياً من الأسهل إلى الأصعب ويبني على الخبرات السابقة.", isCorrect: true },
+        { text: "يحفز دافعية المتعلم ويشجع على المشاركة.", isCorrect: false }
+      ],
+      rationale: "التدرج يعني التنقل من البسيط إلى المعقد والبناء على ما تم تعلمه مسبقاً."
+    },
+    {
+      questionNumber: 49,
+      question: "في المهارات الأدائية، تُعد مهارة 'استخدام لغة الجسد' مهمة لتحقيق أي من الأهداف التالية؟",
+      answerOptions: [
+        { text: "التأكد من وضوح الصوت والصورة للوسائل التعليمية.", isCorrect: false },
+        { text: "تنمية مهارة إدارة الصف والسيطرة على المواقف الطارئة.", isCorrect: false },
+        { text: "زيادة التواصل البصري مع الطلاب والوقوف بثقة والتنقل بمرونة.", isCorrect: true },
+        { text: "مراعاة الفروق الفردية بين الطلاب.", isCorrect: false }
+      ],
+      rationale: "لغة الجسد تشمل التواصل البصري والإشارات وحركات اليد المناسبة لزيادة التواصل وتحسين الأداء."
+    },
+    {
+      questionNumber: 50,
+      question: "إذا قام المعلم بـ 'إعداد خطة درس مصغرة' (بما فيها ترتيب خطوات الشرح واختيار الوسائل)، فإن هذا الإجراء يمثل تطبيقاً لأي نوع من المهارات التدريسية؟",
+      answerOptions: [
+        { text: "المهارات الختامية", isCorrect: false },
+        { text: "المهارات الأدائية", isCorrect: false },
+        { text: "المهارات التقويمية", isCorrect: false },
+        { text: "المهارات التخطيطية", isCorrect: true }
+      ],
+      rationale: "إعداد خطة الدرس هو جوهر المهارات التخطيطية التي تتم قبل الدرس."
+    }
+];
+
+// ----------------------------------------------------------------------
+// منطق عمل الاختبار (JavaScript Logic)
+// ----------------------------------------------------------------------
+
+let currentQuestionIndex = 0;
+let score = 0;
+let studentName = '';
+const pointsPerQuestion = 2;
+
+// مؤقتات الصوت (يرجى التأكد من وضع الملفات في نفس مجلد الملف)
+const correctSound = new Audio('correct.mp3');
+const incorrectSound = new Audio('incorrect.mp3');
+
+const startScreen = document.getElementById('start-screen');
+const quizScreen = document.getElementById('quiz-screen');
+const studentNameInput = document.getElementById('student-name');
+const questionDisplay = document.getElementById('question-display');
+const submitBtn = document.getElementById('submit-btn');
+const nextBtn = document.getElementById('next-btn');
+const feedbackSection = document.getElementById('feedback-section');
+const feedbackTitle = document.getElementById('feedback-title');
+const correctAnswerInfo = document.getElementById('correct-answer-info');
+const rationaleText = document.getElementById('rationale-text');
+const resultsSection = document.getElementById('results-section');
+const finalScoreDisplay = document.getElementById('final-score');
+const dataToSend = document.getElementById('data-to-send');
+const copyStatus = document.getElementById('copy-status');
+// عنصر عداد التقدم الجديد
+const progressCounter = document.getElementById('progress-counter');
+
+function startQuiz() {
+    studentName = studentNameInput.value.trim();
+    if (studentName === '') {
+        alert('من فضلك أدخل اسمك لبدء الاختبار!');
+        return;
+    }
+
+    startScreen.style.display = 'none';
+    quizScreen.style.display = 'block';
+    loadQuestion();
+}
+
+function loadQuestion() {
+    if (currentQuestionIndex >= quizData.length) {
+        showResults();
+        return;
+    }
+
+    const currentQuestion = quizData[currentQuestionIndex];
+    questionDisplay.innerHTML = '';
+    feedbackSection.style.display = 'none';
+    submitBtn.style.display = 'block';
+    nextBtn.style.display = 'none';
+    copyStatus.style.display = 'none';
+
+    // ******* تحديث عداد الأسئلة المتبقية *******
+    const totalQuestions = quizData.length;
+    const questionsLeft = totalQuestions - (currentQuestionIndex + 1);
+
+    if (currentQuestionIndex === totalQuestions - 1) {
+         progressCounter.textContent = `السؤال الحالي: ${currentQuestionIndex + 1} من ${totalQuestions} | هذا هو السؤال الأخير.`;
+    } else {
+        progressCounter.textContent = `السؤال الحالي: ${currentQuestionIndex + 1} من ${totalQuestions} | المتبقي: ${questionsLeft} سؤال`;
+    }
+    // ********************************************
+
+    // إظهار صندوق السؤال
+    const questionBox = document.createElement('div');
+    questionBox.className = 'question-box';
+
+    const qText = document.createElement('p');
+    qText.className = 'question-text';
+    qText.textContent = `سؤال ${currentQuestion.questionNumber} (2 نقطة): ${currentQuestion.question}`;
+    questionBox.appendChild(qText);
+
+    const optionsDiv = document.createElement('div');
+    optionsDiv.className = 'options';
+
+    currentQuestion.answerOptions.forEach((option, index) => {
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'answer';
+        input.value = index;
+        input.disabled = false;
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(option.text));
+        optionsDiv.appendChild(label);
+    });
+
+    questionBox.appendChild(optionsDiv);
+    questionDisplay.appendChild(questionBox);
+}
+
+function submitAnswer() {
+    const selectedOption = document.querySelector('input[name="answer"]:checked');
+
+    if (!selectedOption) {
+        alert('يرجى اختيار إجابة أولاً!');
+        return;
+    }
+
+    const selectedValue = parseInt(selectedOption.value);
+    const currentQuestion = quizData[currentQuestionIndex];
+
+    document.querySelectorAll('input[name="answer"]').forEach(radio => {
+        radio.disabled = true;
+    });
+
+    const correctAnswer = currentQuestion.answerOptions.find(option => option.isCorrect);
+    const isCorrect = currentQuestion.answerOptions[selectedValue].isCorrect;
+
+    document.querySelectorAll('.options label').forEach((label, index) => {
+        const option = currentQuestion.answerOptions[index];
+
+        if (option.isCorrect) {
+            label.style.backgroundColor = '#d4edda';
+            label.style.borderColor = '#c3e6cb';
+        } else if (index === selectedValue) {
+            label.style.backgroundColor = '#f8d7da';
+            label.style.borderColor = '#f5c6cb';
+        }
+    });
+
+    feedbackSection.style.display = 'block';
+    submitBtn.style.display = 'none';
+    nextBtn.style.display = 'block';
+
+    if (isCorrect) {
+        score += pointsPerQuestion;
+        feedbackSection.className = 'correct';
+        feedbackTitle.textContent = `أحسنت يا ${studentName}! إجابة صحيحة! 🎉`;
+        correctAnswerInfo.innerHTML = `لقد حصلت على ${pointsPerQuestion} نقاط.`;
+
+        // تشغيل صوت الإجابة الصحيحة
+        correctSound.currentTime = 0;
+        correctSound.play().catch(e => console.error("Could not play correct sound:", e));
+
+    } else {
+        feedbackSection.className = 'incorrect';
+        feedbackTitle.textContent = 'إجابة خاطئة. 😔';
+        correctAnswerInfo.innerHTML = `الإجابة الصحيحة هي: <span class="correct-answer-text">${correctAnswer.text}</span>`;
+
+        // تشغيل صوت الإجابة الخاطئة
+        incorrectSound.currentTime = 0;
+        incorrectSound.play().catch(e => console.error("Could not play incorrect sound:", e));
+    }
+
+    rationaleText.textContent = currentQuestion.rationale;
+}
+
+function nextQuestion() {
+    currentQuestionIndex++;
+    loadQuestion();
+}
+
+function showResults() {
+    quizScreen.style.display = 'none';
+
+    resultsSection.style.display = 'block';
+
+    const maxScore = quizData.length * pointsPerQuestion;
+    const percentage = ((score / maxScore) * 100).toFixed(2);
+
+    finalScoreDisplay.innerHTML = `
+        <p style="font-size: 1.8em;">تهانينا، ${studentName}!</p>
+        <p>لقد أنهيت الاختبار بنجاح.</p>
+        <p>النتيجة النهائية: <span style="font-size: 3em; font-weight: 700; color: #1a5e55;">${score} / ${maxScore}</span></p>
+        <p>نسبة النجاح: ${percentage}%</p>
+    `;
+
+    // تجهيز بيانات الإرسال
+    const resultData = `
+بيانات اختبار التدريس المصغر
+------------------------------------
+اسم الطالب: ${studentName}
+تاريخ ووقت الانتهاء: ${new Date().toLocaleString('ar-EG', { timeZone: 'Africa/Cairo' })}
+عدد الأسئلة: ${quizData.length} سؤال
+الدرجة النهائية: ${score} من ${maxScore}
+نسبة النجاح: ${percentage}%
+------------------------------------
+`;
+
+    dataToSend.textContent = resultData;
+}
+
+// دالة نسخ النتائج إلى الحافظة (Clipboard)
+function copyResults() {
+    const textToCopy = dataToSend.textContent;
+
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            copyStatus.textContent = '✅ تم نسخ البيانات بنجاح!';
+            copyStatus.style.display = 'block';
+        }).catch(err => {
+            fallbackCopy(textToCopy);
+        });
+    } else {
+        fallbackCopy(textToCopy);
+    }
+}
+
+// طريقة النسخ الاحتياطية للمتصفحات القديمة
+function fallbackCopy(text) {
+    const tempTextArea = document.createElement("textarea");
+    tempTextArea.value = text;
+    tempTextArea.style.position = "fixed";
+    tempTextArea.style.opacity = "0";
+    document.body.appendChild(tempTextArea);
+    tempTextArea.focus();
+    tempTextArea.select();
+
+    try {
+        document.execCommand('copy');
+        copyStatus.textContent = '✅ تم نسخ البيانات بنجاح (طريقة احتياطية)!';
+        copyStatus.style.display = 'block';
+    } catch (err) {
+        copyStatus.textContent = '❌ فشل النسخ التلقائي. يرجى نسخ النص يدوياً.';
+        copyStatus.style.display = 'block';
+    }
+
+    document.body.removeChild(tempTextArea);
+}
+
+
+// إظهار شاشة البدء أولاً
+window.onload = () => {
+    startScreen.style.display = 'block';
+    quizScreen.style.display = 'none';
+    resultsSection.style.display = 'none';
+};
+</script>
+
+</body>
+</html>
